@@ -1,0 +1,35 @@
+{
+ "schema": 1,
+ "updated": "2026-12-24T21:56:29Z",
+ "surahs": {
+  "108": {
+   "version": 1,
+   "name": "الكوثر",
+   "verses": 3,
+   "bytes": 71845,
+   "base": "https://22mohommadmussa-boop.github.io/rattil-updates/packs/108/",
+   "files": [
+    {
+     "f": "1.ogg",
+     "sha256": "db22c7651d94cf43473b7c52305fd0639d36b52b905005797dc8f923cd843d46",
+     "bytes": 38308
+    },
+    {
+     "f": "2.ogg",
+     "sha256": "b3461745f0e18bdc8f4f4bd994fce43568097cfa41dc2b2a02502d2ed517c53a",
+     "bytes": 14529
+    },
+    {
+     "f": "3.ogg",
+     "sha256": "24f9c7dcc9c80dc48ab2519b1b3802acb4c73294b5524a0bf7993cef231357f3",
+     "bytes": 16794
+    },
+    {
+     "f": "surah.json",
+     "sha256": "5483879700c1105be951eb486328e817c6896f5e80659c82e42c27f06d4b6d5f",
+     "bytes": 2214
+    }
+   ]
+  }
+ }
+}
