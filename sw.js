@@ -2,7 +2,7 @@
 const SHELL='midad-shell-19', AUDIO='midad-audio-6';
 const appShell=['./','index.html','app.css','app.js','manifest.webmanifest','assets/icon.png','assets/icon-dome.png','assets/icon-180.png','assets/icon-192.png','assets/portrait.jpg','assets/welcome/green-dome.webp','assets/welcome/sheikh.webp','assets/welcome/meem-dome.webp','assets/welcome/meem-portrait.webp','assets/welcome/recitation.mp3','assets/data/quran.js','assets/data/audio.js','assets/data/channels.js','assets/data/masters.js','assets/data/licenses.js','assets/data/locales.js','assets/fonts/rattil-ui-cyrillic.ttf','assets/fonts/rattil-ui-urdu.ttf','assets/fonts/noto-OFL.txt','assets/data/DigitalKhatt-MIT.txt','assets/fonts/madina.woff2','assets/fonts/cairo-600.ttf','assets/fonts/cairo-700.ttf','assets/fonts/cairo-900.ttf','assets/fonts/reemkufi-700.ttf','assets/fonts/DigitalKhatt-OFL.txt','assets/fonts/cairo-OFL.txt','assets/fonts/reemkufi-OFL.txt'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(SHELL).then(c=>c.addAll(appShell)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('midad-shell-')&&k!==SHELL).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>(k.startsWith('midad-shell-')&&k!==SHELL)||(k.startsWith('midad-audio-')&&k!==AUDIO)).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 function media(req){return caches.open(AUDIO).then(c=>c.match(req.url)).then(res=>{
  if(!res)return fetch(req);
  const range=req.headers.get('range');if(!range)return res;
