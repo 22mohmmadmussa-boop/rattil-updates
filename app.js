@@ -1,6 +1,7 @@
 (function(){'use strict';
 var Q=window.QURAN, MEDIA=window.MIDAD_AUDIO||{}, mediaExt=window.MIDAD_AUDIO_EXTENSION||'mp3', MASTER=window.MIDAD_MASTERS||{}, fullExt=window.MIDAD_MASTER_EXTENSION||'mp3', TAP=window.MIDAD_TAP_OFFSETS||{}, app=id('app'), overlay=id('overlay'), audio=id('audio');
 var native=!!window.MidadAndroid, dataKey='midad-v1', GAME_DAILY_CAP=30*60, store=read(), launchOpening=true, state={mode:'memorize',page:1,sura:78,pick:0,tab:'amma',repeat:3,speed:1,from:1,to:4,modal:'',query:'',searchAll:false,zoom:1,unlock:false,gate:[3,4],game:null};
+if(!native){var _oggOk=(function(){try{return document.createElement('audio').canPlayType('audio/ogg; codecs="opus"')!==''}catch(e){return true}})();if(!_oggOk){mediaExt='m4a';fullExt='m4a'}}
 var LOCALES={ar:{label:'العربية',dir:'rtl'},en:{label:'English',dir:'ltr'},ce:{label:'Нохчийн',dir:'ltr'},de:{label:'Deutsch',dir:'ltr'},fr:{label:'Français',dir:'ltr'},ru:{label:'Русский',dir:'ltr'},ur:{label:'اردو',dir:'rtl'}}, I18N=window.RATTIL_LOCALES||{}, locale='ar', rtl=true;
 var nativePoll=0, frame=0, run=null, generation=0, timer=0, toastTimer=0, installPrompt=null, wakeLock=null, audioJob=false, gameTick=0, log=[];
 function id(x){return document.getElementById(x)} function t(a,b){var catalog=I18N[locale];return locale==='ar'?a:catalog&&Object.prototype.hasOwnProperty.call(catalog,b)?catalog[b]:b} function words(a,b){return esc(t(a,b))} function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
