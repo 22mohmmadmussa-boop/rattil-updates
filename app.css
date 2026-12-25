@@ -142,3 +142,10 @@ html:lang(ur) .player .listen-start-choices button{font-family:Rattil Urdu,Cairo
 .home .tabs{margin-top:9px}
 html:lang(ru) .reader-head .mode-choice,html:lang(ce) .reader-head .mode-choice{font-family:Rattil Cyrillic,Cairo,sans-serif}
 html:lang(ur) .reader-head .mode-choice{font-family:Rattil Urdu,Cairo,sans-serif;line-height:1.52}
+/* notice bar: same geometry as the treasure bar (2026-12-25) */
+.upd-row{display:flex;align-items:center;gap:7px;padding:7px 10px;flex-wrap:nowrap;overflow:hidden}
+.upd-row .upd-tag{flex:none;font-size:11px;font-weight:900;color:#0b161a;background:var(--gold);border-radius:8px;padding:3px 6px;line-height:1.1;white-space:nowrap}
+.upd-row .upd-msg{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;line-height:1.2;text-align:start}
+.upd-row .upd-msg b{font-weight:900}
+.upd-row .upd-btn{flex:none;box-sizing:border-box;min-height:32px;padding:0 9px;font-size:12px;line-height:1;border-radius:10px;border:1px solid #d4af5270;background:#d6b45f26;color:var(--gold);font-weight:900;white-space:nowrap}
+.upd-row .upd-btn.primary{background:#d6b45f3d}
